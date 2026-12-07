@@ -9,4 +9,8 @@
 /public/bundles/
 /var/
 /vendor/
+/var/
+/vendor/
+.env.local
+.env.*.local
 ###< symfony/framework-bundle ###

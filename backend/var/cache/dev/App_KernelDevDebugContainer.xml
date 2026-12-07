@@ -221,6 +221,54 @@
       <tag name="controller.service_arguments"/>
       <tag name="routing.route_loader"/>
     </service>
+    <service id="App\Entity\AuditTransaction" class="App\Entity\AuditTransaction" autowire="true" autoconfigure="true">
+      <tag name="container.excluded" source="because it's a Doctrine entity"/>
+      <tag name="container.excluded" source="with #[Doctrine\ORM\Mapping\Entity] attribute"/>
+    </service>
+    <service id="App\Entity\Budget" class="App\Entity\Budget" autowire="true" autoconfigure="true">
+      <tag name="container.excluded" source="because it's a Doctrine entity"/>
+      <tag name="container.excluded" source="with #[Doctrine\ORM\Mapping\Entity] attribute"/>
+    </service>
+    <service id="App\Entity\Categorie" class="App\Entity\Categorie" autowire="true" autoconfigure="true">
+      <tag name="container.excluded" source="because it's a Doctrine entity"/>
+      <tag name="container.excluded" source="with #[Doctrine\ORM\Mapping\Entity] attribute"/>
+    </service>
+    <service id="App\Entity\HistoriqueImport" class="App\Entity\HistoriqueImport" autowire="true" autoconfigure="true">
+      <tag name="container.excluded" source="because it's a Doctrine entity"/>
+      <tag name="container.excluded" source="with #[Doctrine\ORM\Mapping\Entity] attribute"/>
+    </service>
+    <service id="App\Entity\Transaction" class="App\Entity\Transaction" autowire="true" autoconfigure="true">
+      <tag name="container.excluded" source="because it's a Doctrine entity"/>
+      <tag name="container.excluded" source="with #[Doctrine\ORM\Mapping\Entity] attribute"/>
+    </service>
+    <service id="App\Entity\Utilisateur" class="App\Entity\Utilisateur" autowire="true" autoconfigure="true">
+      <tag name="container.excluded" source="because it's a Doctrine entity"/>
+      <tag name="container.excluded" source="with #[Doctrine\ORM\Mapping\Entity] attribute"/>
+    </service>
+    <service id="App\Repository\AuditTransactionRepository" class="App\Repository\AuditTransactionRepository" autowire="true" autoconfigure="true">
+      <tag name="doctrine.repository_service"/>
+      <argument type="service" id="doctrine"/>
+    </service>
+    <service id="App\Repository\BudgetRepository" class="App\Repository\BudgetRepository" autowire="true" autoconfigure="true">
+      <tag name="doctrine.repository_service"/>
+      <argument type="service" id="doctrine"/>
+    </service>
+    <service id="App\Repository\CategorieRepository" class="App\Repository\CategorieRepository" autowire="true" autoconfigure="true">
+      <tag name="doctrine.repository_service"/>
+      <argument type="service" id="doctrine"/>
+    </service>
+    <service id="App\Repository\HistoriqueImportRepository" class="App\Repository\HistoriqueImportRepository" autowire="true" autoconfigure="true">
+      <tag name="doctrine.repository_service"/>
+      <argument type="service" id="doctrine"/>
+    </service>
+    <service id="App\Repository\TransactionRepository" class="App\Repository\TransactionRepository" autowire="true" autoconfigure="true">
+      <tag name="doctrine.repository_service"/>
+      <argument type="service" id="doctrine"/>
+    </service>
+    <service id="App\Repository\UtilisateurRepository" class="App\Repository\UtilisateurRepository" autowire="true" autoconfigure="true">
+      <tag name="doctrine.repository_service"/>
+      <argument type="service" id="doctrine"/>
+    </service>
     <service id="parameter_bag" class="Symfony\Component\DependencyInjection\ParameterBag\ContainerBag">
       <argument type="service" id="service_container"/>
     </service>
@@ -2794,7 +2842,7 @@
     <service id="doctrine.orm.configuration" class="Doctrine\ORM\Configuration" abstract="true"/>
     <service id="doctrine.orm.entity_manager.abstract" class="Doctrine\ORM\EntityManager" lazy="true" abstract="true"/>
     <service id="doctrine.orm.container_repository_factory" class="Doctrine\Bundle\DoctrineBundle\Repository\ContainerRepositoryFactory">
-      <argument type="service" id=".service_locator.dpiLQ5O"/>
+      <argument type="service" id=".service_locator.4nRzGi3"/>
     </service>
     <service id="doctrine.orm.manager_configurator.abstract" class="Doctrine\Bundle\DoctrineBundle\ManagerConfigurator" abstract="true">
       <argument type="collection"/>
@@ -3491,7 +3539,7 @@
       <tag name="monolog.logger" channel="security"/>
       <argument type="service" id="security.untracked_token_storage"/>
       <argument type="iterator">
-        <argument type="service" id="security.user.provider.concrete.users_in_memory"/>
+        <argument type="service" id="security.user.provider.concrete.app_user_provider"/>
       </argument>
       <argument type="abstract">Provider Key</argument>
       <argument type="service" id="logger" on-invalid="null"/>
@@ -3612,7 +3660,7 @@
     </service>
     <service id="security.listener.user_provider" class="Symfony\Component\Security\Http\EventListener\UserProviderListener">
       <tag name="kernel.event_listener" event="Symfony\Component\Security\Http\Event\CheckPassportEvent" priority="1024" method="checkPassport"/>
-      <argument type="service" id="security.user.provider.concrete.users_in_memory"/>
+      <argument type="service" id="security.user.provider.concrete.app_user_provider"/>
     </service>
     <service id="security.listener.user_provider.abstract" class="Symfony\Component\Security\Http\EventListener\UserProviderListener" abstract="true">
       <argument type="abstract">user provider</argument>
@@ -3842,8 +3890,11 @@
         <argument>Display information about your security firewall(s)</argument>
       </call>
     </service>
-    <service id="security.user.provider.concrete.users_in_memory" class="Symfony\Component\Security\Core\User\InMemoryUserProvider">
-      <argument type="collection"/>
+    <service id="security.user.provider.concrete.app_user_provider" class="Symfony\Bridge\Doctrine\Security\User\EntityUserProvider">
+      <argument type="service" id="doctrine"/>
+      <argument>App\Entity\Utilisateur</argument>
+      <argument>email</argument>
+      <argument>null</argument>
     </service>
     <service id="security.firewall.map.config.dev" class="Symfony\Bundle\SecurityBundle\Security\FirewallConfig">
       <argument>dev</argument>
@@ -3880,7 +3931,7 @@
       <argument>null</argument>
       <argument>true</argument>
       <argument>false</argument>
-      <argument>security.user.provider.concrete.users_in_memory</argument>
+      <argument>security.user.provider.concrete.app_user_provider</argument>
       <argument>main</argument>
       <argument>null</argument>
       <argument>null</argument>
@@ -3891,7 +3942,7 @@
     </service>
     <service id="security.listener.main.user_provider" class="Symfony\Component\Security\Http\EventListener\UserProviderListener">
       <tag name="kernel.event_listener" dispatcher="debug.security.event_dispatcher.main" event="Symfony\Component\Security\Http\Event\CheckPassportEvent" priority="2048" method="checkPassport"/>
-      <argument type="service" id="security.user.provider.concrete.users_in_memory"/>
+      <argument type="service" id="security.user.provider.concrete.app_user_provider"/>
     </service>
     <service id="security.user_checker.chain.main" class="Symfony\Component\Security\Core\User\ChainUserChecker">
       <argument type="tagged_iterator" tag="security.user_checker.main"/>
@@ -3901,7 +3952,7 @@
       <tag name="container.hot_path"/>
       <argument type="service" id="security.untracked_token_storage"/>
       <argument type="iterator">
-        <argument type="service" id="security.user.provider.concrete.users_in_memory"/>
+        <argument type="service" id="security.user.provider.concrete.app_user_provider"/>
       </argument>
       <argument>main</argument>
       <argument type="service" id="logger" on-invalid="null"/>
@@ -4032,6 +4083,18 @@
       <argument type="collection">
         <argument>service_container</argument>
         <argument>kernel</argument>
+        <argument>App\Entity\AuditTransaction</argument>
+        <argument>App\Entity\Budget</argument>
+        <argument>App\Entity\Categorie</argument>
+        <argument>App\Entity\HistoriqueImport</argument>
+        <argument>App\Entity\Transaction</argument>
+        <argument>App\Entity\Utilisateur</argument>
+        <argument>App\Repository\AuditTransactionRepository</argument>
+        <argument>App\Repository\BudgetRepository</argument>
+        <argument>App\Repository\CategorieRepository</argument>
+        <argument>App\Repository\HistoriqueImportRepository</argument>
+        <argument>App\Repository\TransactionRepository</argument>
+        <argument>App\Repository\UtilisateurRepository</argument>
         <argument>parameter_bag</argument>
         <argument>event_dispatcher</argument>
         <argument>filesystem</argument>
@@ -4541,7 +4604,7 @@
         <argument>debug.security.voter.vote_listener</argument>
         <argument>debug.security.firewall</argument>
         <argument>security.command.debug_firewall</argument>
-        <argument>security.user.provider.concrete.users_in_memory</argument>
+        <argument>security.user.provider.concrete.app_user_provider</argument>
         <argument>security.firewall.map.config.dev</argument>
         <argument>.security.request_matcher.EofxxTl</argument>
         <argument>.security.request_matcher.pwAWDei</argument>
@@ -4610,6 +4673,30 @@
         <argument>maker.maker.make_form_login</argument>
         <argument>maker.maker.make_custom_authenticator</argument>
         <argument>maker.maker.make_webhook</argument>
+        <argument>.instanceof.App\Entity\AuditTransaction.0.App\Entity\AuditTransaction</argument>
+        <argument>.abstract.instanceof.App\Entity\AuditTransaction</argument>
+        <argument>.instanceof.App\Entity\Budget.0.App\Entity\Budget</argument>
+        <argument>.abstract.instanceof.App\Entity\Budget</argument>
+        <argument>.instanceof.App\Entity\Categorie.0.App\Entity\Categorie</argument>
+        <argument>.abstract.instanceof.App\Entity\Categorie</argument>
+        <argument>.instanceof.App\Entity\HistoriqueImport.0.App\Entity\HistoriqueImport</argument>
+        <argument>.abstract.instanceof.App\Entity\HistoriqueImport</argument>
+        <argument>.instanceof.App\Entity\Transaction.0.App\Entity\Transaction</argument>
+        <argument>.abstract.instanceof.App\Entity\Transaction</argument>
+        <argument>.instanceof.App\Entity\Utilisateur.0.App\Entity\Utilisateur</argument>
+        <argument>.abstract.instanceof.App\Entity\Utilisateur</argument>
+        <argument>.instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\AuditTransactionRepository</argument>
+        <argument>.abstract.instanceof.App\Repository\AuditTransactionRepository</argument>
+        <argument>.instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\BudgetRepository</argument>
+        <argument>.abstract.instanceof.App\Repository\BudgetRepository</argument>
+        <argument>.instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\CategorieRepository</argument>
+        <argument>.abstract.instanceof.App\Repository\CategorieRepository</argument>
+        <argument>.instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\HistoriqueImportRepository</argument>
+        <argument>.abstract.instanceof.App\Repository\HistoriqueImportRepository</argument>
+        <argument>.instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\TransactionRepository</argument>
+        <argument>.abstract.instanceof.App\Repository\TransactionRepository</argument>
+        <argument>.instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\UtilisateurRepository</argument>
+        <argument>.abstract.instanceof.App\Repository\UtilisateurRepository</argument>
         <argument>.service_locator.ryAvHi4</argument>
         <argument>debug.security.event_dispatcher.main</argument>
         <argument>maker.auto_command.make_auth</argument>
@@ -4673,6 +4760,7 @@
         <argument>.debug.value_resolver.argument_resolver.query_parameter_value_resolver</argument>
         <argument>.debug.value_resolver.argument_resolver.header_value_resolver</argument>
         <argument>.service_locator.RQmp2Kc</argument>
+        <argument>.service_locator.4nRzGi3</argument>
         <argument>.service_locator.W55Po6X</argument>
         <argument>.doctrine.orm.default_metadata_driver</argument>
         <argument>doctrine.dbal.default_schema_asset_filter_manager</argument>
@@ -5295,6 +5383,42 @@
         <argument key="Kernel" type="collection">
           <argument>kernel</argument>
           <argument>App\Kernel</argument>
+        </argument>
+        <argument key="AuditTransaction" type="collection">
+          <argument>App\Entity\AuditTransaction</argument>
+        </argument>
+        <argument key="Budget" type="collection">
+          <argument>App\Entity\Budget</argument>
+        </argument>
+        <argument key="Categorie" type="collection">
+          <argument>App\Entity\Categorie</argument>
+        </argument>
+        <argument key="HistoriqueImport" type="collection">
+          <argument>App\Entity\HistoriqueImport</argument>
+        </argument>
+        <argument key="Transaction" type="collection">
+          <argument>App\Entity\Transaction</argument>
+        </argument>
+        <argument key="Utilisateur" type="collection">
+          <argument>App\Entity\Utilisateur</argument>
+        </argument>
+        <argument key="AuditTransactionRepository" type="collection">
+          <argument>App\Repository\AuditTransactionRepository</argument>
+        </argument>
+        <argument key="BudgetRepository" type="collection">
+          <argument>App\Repository\BudgetRepository</argument>
+        </argument>
+        <argument key="CategorieRepository" type="collection">
+          <argument>App\Repository\CategorieRepository</argument>
+        </argument>
+        <argument key="HistoriqueImportRepository" type="collection">
+          <argument>App\Repository\HistoriqueImportRepository</argument>
+        </argument>
+        <argument key="TransactionRepository" type="collection">
+          <argument>App\Repository\TransactionRepository</argument>
+        </argument>
+        <argument key="UtilisateurRepository" type="collection">
+          <argument>App\Repository\UtilisateurRepository</argument>
         </argument>
         <argument key="ContainerBag" type="collection">
           <argument>parameter_bag</argument>
@@ -7192,6 +7316,30 @@
       <argument type="service" id="maker.file_manager"/>
       <argument type="service" id="maker.generator"/>
     </service>
+    <service id=".instanceof.App\Entity\AuditTransaction.0.App\Entity\AuditTransaction" class="App\Entity\AuditTransaction" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Entity\AuditTransaction" class="App\Entity\AuditTransaction" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.App\Entity\Budget.0.App\Entity\Budget" class="App\Entity\Budget" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Entity\Budget" class="App\Entity\Budget" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.App\Entity\Categorie.0.App\Entity\Categorie" class="App\Entity\Categorie" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Entity\Categorie" class="App\Entity\Categorie" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.App\Entity\HistoriqueImport.0.App\Entity\HistoriqueImport" class="App\Entity\HistoriqueImport" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Entity\HistoriqueImport" class="App\Entity\HistoriqueImport" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.App\Entity\Transaction.0.App\Entity\Transaction" class="App\Entity\Transaction" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Entity\Transaction" class="App\Entity\Transaction" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.App\Entity\Utilisateur.0.App\Entity\Utilisateur" class="App\Entity\Utilisateur" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Entity\Utilisateur" class="App\Entity\Utilisateur" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\AuditTransactionRepository" class="App\Repository\AuditTransactionRepository" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Repository\AuditTransactionRepository" class="App\Repository\AuditTransactionRepository" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\BudgetRepository" class="App\Repository\BudgetRepository" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Repository\BudgetRepository" class="App\Repository\BudgetRepository" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\CategorieRepository" class="App\Repository\CategorieRepository" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Repository\CategorieRepository" class="App\Repository\CategorieRepository" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\HistoriqueImportRepository" class="App\Repository\HistoriqueImportRepository" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Repository\HistoriqueImportRepository" class="App\Repository\HistoriqueImportRepository" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\TransactionRepository" class="App\Repository\TransactionRepository" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Repository\TransactionRepository" class="App\Repository\TransactionRepository" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\UtilisateurRepository" class="App\Repository\UtilisateurRepository" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Repository\UtilisateurRepository" class="App\Repository\UtilisateurRepository" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".service_locator.ryAvHi4" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
@@ -7832,6 +7980,17 @@
         <argument key="doctrine.orm.listeners.doctrine_token_provider_schema_listener" type="service_closure" id="doctrine.orm.listeners.doctrine_token_provider_schema_listener"/>
         <argument key="doctrine.orm.listeners.lock_store_schema_listener" type="service_closure" id="doctrine.orm.listeners.lock_store_schema_listener"/>
         <argument key="doctrine.orm.default_listeners.attach_entity_listeners" type="service_closure" id="doctrine.orm.default_listeners.attach_entity_listeners"/>
+      </argument>
+    </service>
+    <service id=".service_locator.4nRzGi3" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="App\Repository\AuditTransactionRepository" type="service_closure" id="App\Repository\AuditTransactionRepository"/>
+        <argument key="App\Repository\BudgetRepository" type="service_closure" id="App\Repository\BudgetRepository"/>
+        <argument key="App\Repository\CategorieRepository" type="service_closure" id="App\Repository\CategorieRepository"/>
+        <argument key="App\Repository\HistoriqueImportRepository" type="service_closure" id="App\Repository\HistoriqueImportRepository"/>
+        <argument key="App\Repository\TransactionRepository" type="service_closure" id="App\Repository\TransactionRepository"/>
+        <argument key="App\Repository\UtilisateurRepository" type="service_closure" id="App\Repository\UtilisateurRepository"/>
       </argument>
     </service>
     <service id=".service_locator.W55Po6X" class="Symfony\Component\DependencyInjection\ServiceLocator">
@@ -8912,8 +9071,8 @@
     <service id="Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface" alias="security.user_password_hasher"/>
     <service id="Symfony\Component\Security\Http\Authentication\UserAuthenticatorInterface" alias="security.user_authenticator"/>
     <service id="security.firewall" alias="debug.security.firewall"/>
-    <service id="security.user_providers" alias="security.user.provider.concrete.users_in_memory"/>
-    <service id="Symfony\Component\Security\Core\User\UserProviderInterface" alias="security.user.provider.concrete.users_in_memory"/>
+    <service id="security.user_providers" alias="security.user.provider.concrete.app_user_provider"/>
+    <service id="Symfony\Component\Security\Core\User\UserProviderInterface" alias="security.user.provider.concrete.app_user_provider"/>
     <service id="security.authentication.session_strategy.main" alias="security.authentication.session_strategy"/>
     <service id="security.user_checker.main" alias="security.user_checker"/>
     <service id="security.firewall.context_locator" alias=".service_locator.Bz.C4As"/>

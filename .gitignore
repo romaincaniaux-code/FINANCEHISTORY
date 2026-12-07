@@ -2,6 +2,7 @@
 .env
 .env.local
 .env.*.local
+.env.dev
 # Dépendances et environnements virtuels
 /backend/vendor/
 /frontend/node_modules/

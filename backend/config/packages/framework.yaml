@@ -1,7 +1,7 @@
-# ! Configuration du framework (API sans session)
+# ! Configuration du framework (session activée pour la connexion par cookie)
 framework:
     secret: "%env(APP_SECRET)%"
-    session: false
+    session: true
 
 when@test:
     framework:

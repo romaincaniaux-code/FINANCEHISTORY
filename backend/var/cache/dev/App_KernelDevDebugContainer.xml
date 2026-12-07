@@ -116,6 +116,16 @@
     <parameter key="serializer.mapping.cache.file">/Users/romaincaniaux/Documents/WorkSpace/FINANCEHISTORY/backend/var/cache/dev/serialization.php</parameter>
     <parameter key=".serializer.named_serializers" type="collection"/>
     <parameter key="cache.prefix.seed">_/Users/romaincaniaux/Documents/WorkSpace/FINANCEHISTORY/backend.App_KernelDevDebugContainer</parameter>
+    <parameter key="session.metadata.storage_key">_sf2_meta</parameter>
+    <parameter key="session.storage.options" type="collection">
+      <parameter key="cache_limiter" type="string">0</parameter>
+      <parameter key="cookie_secure">auto</parameter>
+      <parameter key="cookie_httponly">true</parameter>
+      <parameter key="cookie_samesite">lax</parameter>
+    </parameter>
+    <parameter key="session.metadata.cookie_lifetime">null</parameter>
+    <parameter key="session.save_path">null</parameter>
+    <parameter key="session.metadata.update_threshold">0</parameter>
     <parameter key="validator.mapping.cache.file">/Users/romaincaniaux/Documents/WorkSpace/FINANCEHISTORY/backend/var/cache/dev/validation.php</parameter>
     <parameter key="validator.translation_domain">validators</parameter>
     <parameter key="data_collector.templates" type="collection"/>
@@ -221,6 +231,51 @@
       <tag name="controller.service_arguments"/>
       <tag name="routing.route_loader"/>
     </service>
+    <service id="App\Controller\AnalyseController" class="App\Controller\AnalyseController" public="true" autowire="true" autoconfigure="true">
+      <tag name="controller.service_arguments"/>
+      <tag name="routing.controller"/>
+      <tag name="container.service_subscriber"/>
+      <argument type="service" id="doctrine.orm.default_entity_manager"/>
+      <call method="setContainer">
+        <argument type="service" id=".service_locator.TJNRSaV.App\Controller\AnalyseController"/>
+      </call>
+    </service>
+    <service id="App\Controller\BudgetController" class="App\Controller\BudgetController" public="true" autowire="true" autoconfigure="true">
+      <tag name="controller.service_arguments"/>
+      <tag name="routing.controller"/>
+      <tag name="container.service_subscriber"/>
+      <argument type="service" id="doctrine.orm.default_entity_manager"/>
+      <call method="setContainer">
+        <argument type="service" id=".service_locator.TJNRSaV.App\Controller\BudgetController"/>
+      </call>
+    </service>
+    <service id="App\Controller\CategorieController" class="App\Controller\CategorieController" public="true" autowire="true" autoconfigure="true">
+      <tag name="controller.service_arguments"/>
+      <tag name="routing.controller"/>
+      <tag name="container.service_subscriber"/>
+      <argument type="service" id="doctrine.orm.default_entity_manager"/>
+      <call method="setContainer">
+        <argument type="service" id=".service_locator.TJNRSaV.App\Controller\CategorieController"/>
+      </call>
+    </service>
+    <service id="App\Controller\SecurityController" class="App\Controller\SecurityController" public="true" autowire="true" autoconfigure="true">
+      <tag name="controller.service_arguments"/>
+      <tag name="routing.controller"/>
+      <tag name="container.service_subscriber"/>
+      <call method="setContainer">
+        <argument type="service" id=".service_locator.TJNRSaV.App\Controller\SecurityController"/>
+      </call>
+    </service>
+    <service id="App\Controller\TransactionController" class="App\Controller\TransactionController" public="true" autowire="true" autoconfigure="true">
+      <tag name="controller.service_arguments"/>
+      <tag name="routing.controller"/>
+      <tag name="container.service_subscriber"/>
+      <argument type="service" id="doctrine.orm.default_entity_manager"/>
+      <argument type="service" id="App\Service\AuditService"/>
+      <call method="setContainer">
+        <argument type="service" id=".service_locator.TJNRSaV.App\Controller\TransactionController"/>
+      </call>
+    </service>
     <service id="App\Entity\AuditTransaction" class="App\Entity\AuditTransaction" autowire="true" autoconfigure="true">
       <tag name="container.excluded" source="because it's a Doctrine entity"/>
       <tag name="container.excluded" source="with #[Doctrine\ORM\Mapping\Entity] attribute"/>
@@ -269,6 +324,9 @@
       <tag name="doctrine.repository_service"/>
       <argument type="service" id="doctrine"/>
     </service>
+    <service id="App\Service\AuditService" class="App\Service\AuditService" autowire="true" autoconfigure="true">
+      <argument type="service" id="doctrine.dbal.default_connection"/>
+    </service>
     <service id="parameter_bag" class="Symfony\Component\DependencyInjection\ParameterBag\ContainerBag">
       <argument type="service" id="service_container"/>
     </service>
@@ -304,10 +362,11 @@
         <argument key="debug.stopwatch" type="service" id="debug.stopwatch" on-invalid="ignore_uninitialized"/>
         <argument key="debug.event_dispatcher" type="service" id="debug.event_dispatcher" on-invalid="ignore_uninitialized"/>
         <argument key="router.request_context.resetter" type="service" id="router.request_context.resetter" on-invalid="ignore_uninitialized"/>
+        <argument key="session_listener" type="service" id="session_listener" on-invalid="ignore_uninitialized"/>
         <argument key="cache.validator_expression_language" type="service" id="cache.validator_expression_language" on-invalid="ignore_uninitialized"/>
         <argument key="doctrine" type="service" id="doctrine" on-invalid="ignore_uninitialized"/>
         <argument key="doctrine.debug_data_holder" type="service" id="doctrine.debug_data_holder" on-invalid="ignore_uninitialized"/>
-        <argument key="security.untracked_token_storage" type="service" id="security.untracked_token_storage" on-invalid="ignore_uninitialized"/>
+        <argument key="security.token_storage" type="service" id="security.token_storage" on-invalid="ignore_uninitialized"/>
         <argument key="security.logout_url_generator" type="service" id="security.logout_url_generator" on-invalid="ignore_uninitialized"/>
         <argument key="cache.security_expression_language" type="service" id="cache.security_expression_language" on-invalid="ignore_uninitialized"/>
         <argument key="cache.security_is_granted_attribute_expression_language" type="service" id="cache.security_is_granted_attribute_expression_language" on-invalid="ignore_uninitialized"/>
@@ -354,6 +413,9 @@
         <argument key="router.request_context.resetter" type="collection">
           <argument>reset</argument>
         </argument>
+        <argument key="session_listener" type="collection">
+          <argument>reset</argument>
+        </argument>
         <argument key="cache.validator_expression_language" type="collection">
           <argument>reset</argument>
         </argument>
@@ -363,8 +425,9 @@
         <argument key="doctrine.debug_data_holder" type="collection">
           <argument>reset</argument>
         </argument>
-        <argument key="security.untracked_token_storage" type="collection">
-          <argument>reset</argument>
+        <argument key="security.token_storage" type="collection">
+          <argument>disableUsageTracking</argument>
+          <argument>setToken</argument>
         </argument>
         <argument key="security.logout_url_generator" type="collection">
           <argument>?reset</argument>
@@ -548,6 +611,7 @@
           <argument key="Symfony\Component\HttpKernel\Attribute\Cache">true</argument>
           <argument key="Symfony\Component\HttpKernel\Attribute\IsSignatureValid">true</argument>
           <argument key="Symfony\Component\Security\Http\Attribute\IsGranted">true</argument>
+          <argument key="Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid">true</argument>
         </argument>
         <argument key="kernel.response" type="collection">
           <argument key="Symfony\Component\HttpKernel\Attribute\Cache">true</argument>
@@ -1664,6 +1728,22 @@
       <call method="addListener">
         <argument>kernel.request</argument>
         <argument type="collection">
+          <argument type="service_closure" id="session_listener"/>
+          <argument>onKernelRequest</argument>
+        </argument>
+        <argument>128</argument>
+      </call>
+      <call method="addListener">
+        <argument>kernel.response</argument>
+        <argument type="collection">
+          <argument type="service_closure" id="session_listener"/>
+          <argument>onKernelResponse</argument>
+        </argument>
+        <argument>-1000</argument>
+      </call>
+      <call method="addListener">
+        <argument>kernel.request</argument>
+        <argument type="collection">
           <argument type="service_closure" id="doctrine.dbal.idle_connection_listener"/>
           <argument>onKernelRequest</argument>
         </argument>
@@ -1738,6 +1818,30 @@
         <argument type="collection">
           <argument type="service_closure" id="maker.console_error_listener"/>
           <argument>onConsoleTerminate</argument>
+        </argument>
+        <argument>0</argument>
+      </call>
+      <call method="addListener">
+        <argument>Symfony\Component\Security\Http\Event\CheckPassportEvent</argument>
+        <argument type="collection">
+          <argument type="service_closure" id="security.listener.csrf_protection"/>
+          <argument>checkPassport</argument>
+        </argument>
+        <argument>512</argument>
+      </call>
+      <call method="addListener">
+        <argument>kernel.controller_arguments.Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid</argument>
+        <argument type="collection">
+          <argument type="service_closure" id="controller.is_csrf_token_valid_attribute_listener"/>
+          <argument>onKernelControllerAttribute</argument>
+        </argument>
+        <argument>0</argument>
+      </call>
+      <call method="addListener">
+        <argument>Symfony\Component\Security\Http\Event\LogoutEvent</argument>
+        <argument type="collection">
+          <argument type="service_closure" id="security.logout.listener.csrf_token_clearing"/>
+          <argument>onLogout</argument>
         </argument>
         <argument>0</argument>
       </call>
@@ -1825,7 +1929,13 @@
     </service>
     <service id="routing.loader.attribute.services" class="Symfony\Component\Routing\Loader\AttributeServicesLoader">
       <tag name="routing.loader" priority="-10"/>
-      <argument type="collection"/>
+      <argument type="collection">
+        <argument>App\Controller\AnalyseController</argument>
+        <argument>App\Controller\BudgetController</argument>
+        <argument>App\Controller\CategorieController</argument>
+        <argument>App\Controller\SecurityController</argument>
+        <argument>App\Controller\TransactionController</argument>
+      </argument>
     </service>
     <service id="routing.loader.attribute.directory" class="Symfony\Component\Routing\Loader\AttributeDirectoryLoader">
       <tag name="routing.loader" priority="-10"/>
@@ -2252,6 +2362,88 @@
     <service id="cache.property_access" class="Symfony\Component\Cache\Adapter\ArrayAdapter">
       <argument>0</argument>
       <argument>false</argument>
+    </service>
+    <service id="session.factory" class="Symfony\Component\HttpFoundation\Session\SessionFactory">
+      <argument type="service" id="request_stack"/>
+      <argument type="service" id="session.storage.factory.native"/>
+      <argument type="collection">
+        <argument type="service" id="session_listener"/>
+        <argument>onSessionUsage</argument>
+      </argument>
+    </service>
+    <service id="session.storage.factory.native" class="Symfony\Component\HttpFoundation\Session\Storage\NativeSessionStorageFactory">
+      <argument>%session.storage.options%</argument>
+      <argument type="service" id="session.handler.native"/>
+      <argument type="service">
+        <service class="Symfony\Component\HttpFoundation\Session\Storage\MetadataBag">
+          <argument>_sf2_meta</argument>
+          <argument>0</argument>
+          <argument>null</argument>
+        </service>
+      </argument>
+      <argument>true</argument>
+    </service>
+    <service id="session.storage.factory.php_bridge" class="Symfony\Component\HttpFoundation\Session\Storage\PhpBridgeSessionStorageFactory">
+      <argument type="service" id="session.handler.native"/>
+      <argument type="service">
+        <service class="Symfony\Component\HttpFoundation\Session\Storage\MetadataBag">
+          <argument>_sf2_meta</argument>
+          <argument>0</argument>
+          <argument>null</argument>
+        </service>
+      </argument>
+      <argument>true</argument>
+    </service>
+    <service id="session.storage.factory.mock_file" class="Symfony\Component\HttpFoundation\Session\Storage\MockFileSessionStorageFactory">
+      <argument>/Users/romaincaniaux/Documents/WorkSpace/FINANCEHISTORY/backend/var/cache/dev/sessions</argument>
+      <argument>MOCKSESSID</argument>
+      <argument type="service">
+        <service class="Symfony\Component\HttpFoundation\Session\Storage\MetadataBag">
+          <argument>_sf2_meta</argument>
+          <argument>0</argument>
+          <argument>null</argument>
+        </service>
+      </argument>
+    </service>
+    <service id="session.handler.native" class="Symfony\Component\HttpFoundation\Session\Storage\Handler\StrictSessionHandler">
+      <argument type="service">
+        <service class="SessionHandler"/>
+      </argument>
+    </service>
+    <service id="session.handler.native_file" class="Symfony\Component\HttpFoundation\Session\Storage\Handler\StrictSessionHandler">
+      <argument type="service">
+        <service class="Symfony\Component\HttpFoundation\Session\Storage\Handler\NativeFileSessionHandler">
+          <argument>null</argument>
+        </service>
+      </argument>
+    </service>
+    <service id="session.abstract_handler" class="Symfony\Component\HttpFoundation\Session\Storage\Handler\AbstractSessionHandler">
+      <argument type="abstract">A string or a connection object</argument>
+      <argument type="collection"/>
+      <factory class="Symfony\Component\HttpFoundation\Session\Storage\Handler\SessionHandlerFactory" method="createHandler"/>
+    </service>
+    <service id="session_listener" class="Symfony\Component\HttpKernel\EventListener\SessionListener">
+      <tag name="kernel.reset" method="reset"/>
+      <tag name="kernel.event_subscriber"/>
+      <tag name="container.hot_path"/>
+      <tag name="container.hot_path"/>
+      <argument type="service" id=".service_locator.MQ2K9ka"/>
+      <argument>true</argument>
+      <argument>%session.storage.options%</argument>
+    </service>
+    <service id="session.marshaller" class="Symfony\Component\HttpFoundation\Session\Storage\Handler\IdentityMarshaller"/>
+    <service id="security.csrf.token_generator" class="Symfony\Component\Security\Csrf\TokenGenerator\UriSafeTokenGenerator"/>
+    <service id="security.csrf.token_storage" class="Symfony\Component\Security\Csrf\TokenStorage\SessionTokenStorage">
+      <argument type="service" id="request_stack"/>
+    </service>
+    <service id="security.csrf.token_manager" class="Symfony\Component\Security\Csrf\CsrfTokenManager">
+      <argument type="service" id="security.csrf.token_generator"/>
+      <argument type="service" id="security.csrf.token_storage"/>
+      <argument type="service" id="request_stack" on-invalid="ignore"/>
+    </service>
+    <service id="twig.runtime.security_csrf" class="Symfony\Bridge\Twig\Extension\CsrfRuntime">
+      <tag name="twig.runtime"/>
+      <argument type="service" id="security.csrf.token_manager"/>
     </service>
     <service id="validator" class="Symfony\Component\Validator\Validator\ValidatorInterface">
       <factory service="validator.builder" method="getValidator"/>
@@ -2770,7 +2962,7 @@
       </call>
     </service>
     <service id="doctrine.dbal.default_connection.event_manager" class="Symfony\Bridge\Doctrine\ContainerAwareEventManager">
-      <argument type="service" id=".service_locator.RQmp2Kc"/>
+      <argument type="service" id=".service_locator.n98meg9"/>
       <argument type="collection">
         <argument type="collection">
           <argument type="collection">
@@ -2783,6 +2975,12 @@
             <argument>postGenerateSchema</argument>
           </argument>
           <argument>doctrine.orm.listeners.doctrine_token_provider_schema_listener</argument>
+        </argument>
+        <argument type="collection">
+          <argument type="collection">
+            <argument>postGenerateSchema</argument>
+          </argument>
+          <argument>doctrine.orm.listeners.pdo_session_handler_schema_listener</argument>
         </argument>
         <argument type="collection">
           <argument type="collection">
@@ -2867,6 +3065,10 @@
     <service id="doctrine.orm.listeners.doctrine_token_provider_schema_listener" class="Symfony\Bridge\Doctrine\SchemaListener\RememberMeTokenProviderDoctrineSchemaListener">
       <tag name="doctrine.event_listener" event="postGenerateSchema"/>
       <argument type="tagged_iterator" tag="security.remember_me_handler"/>
+    </service>
+    <service id="doctrine.orm.listeners.pdo_session_handler_schema_listener" class="Symfony\Bridge\Doctrine\SchemaListener\PdoSessionHandlerSchemaListener">
+      <tag name="doctrine.event_listener" event="postGenerateSchema"/>
+      <argument type="service" id="session.handler.native"/>
     </service>
     <service id="doctrine.orm.listeners.lock_store_schema_listener" class="Symfony\Bridge\Doctrine\SchemaListener\LockStoreSchemaListener">
       <tag name="doctrine.event_listener" event="postGenerateSchema"/>
@@ -3333,31 +3535,35 @@
     </service>
     <service id="doctrine.migrations.storage.table_storage" class="Doctrine\Migrations\Metadata\Storage\TableMetadataStorageConfiguration"/>
     <service id="security.authorization_checker" class="Symfony\Component\Security\Core\Authorization\AuthorizationChecker">
-      <argument type="service" id="security.untracked_token_storage"/>
+      <argument type="service" id="security.token_storage"/>
       <argument type="service" id="debug.security.access.decision_manager"/>
     </service>
-    <service id="security.untracked_token_storage" class="Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorage">
-      <tag name="kernel.reset" method="reset"/>
+    <service id="security.token_storage" class="Symfony\Component\Security\Core\Authentication\Token\Storage\UsageTrackingTokenStorage">
+      <tag name="kernel.reset" method="disableUsageTracking"/>
+      <tag name="kernel.reset" method="setToken"/>
+      <argument type="service" id="security.untracked_token_storage"/>
+      <argument type="service" id=".service_locator.1mjVCan"/>
     </service>
+    <service id="security.untracked_token_storage" class="Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorage"/>
     <service id="security.helper" class="Symfony\Bundle\SecurityBundle\Security">
       <argument type="service" id=".service_locator.5ltxHEW"/>
       <argument type="collection">
         <argument key="dev">null</argument>
-        <argument key="main">null</argument>
+        <argument key="main" type="service" id=".service_locator.lNZOsQx"/>
       </argument>
     </service>
     <service id="security.user_value_resolver" class="Symfony\Component\Security\Http\Controller\UserValueResolver">
       <tag name="Symfony\Component\Security\Http\Controller\UserValueResolver" priority="120">controller.argument_value_resolver</tag>
-      <argument type="service" id="security.untracked_token_storage"/>
+      <argument type="service" id="security.token_storage"/>
     </service>
     <service id="security.security_token_value_resolver" class="Symfony\Component\Security\Http\Controller\SecurityTokenValueResolver">
       <tag name="Symfony\Component\Security\Http\Controller\SecurityTokenValueResolver" priority="120">controller.argument_value_resolver</tag>
-      <argument type="service" id="security.untracked_token_storage"/>
+      <argument type="service" id="security.token_storage"/>
     </service>
     <service id="security.authentication.trust_resolver" class="Symfony\Component\Security\Core\Authentication\AuthenticationTrustResolver"/>
     <service id="security.authentication.session_strategy" class="Symfony\Component\Security\Http\Session\SessionAuthenticationStrategy">
       <argument>migrate</argument>
-      <argument>null</argument>
+      <argument type="service" id="security.csrf.token_storage" on-invalid="ignore"/>
     </service>
     <service id="security.authentication.session_strategy_noop" class="Symfony\Component\Security\Http\Session\SessionAuthenticationStrategy">
       <argument>none</argument>
@@ -3385,12 +3591,12 @@
       <tag name="security.voter" priority="245"/>
       <argument type="service" id="security.authorization_checker"/>
       <argument type="service" id="debug.security.access.decision_manager"/>
-      <argument type="service" id="security.untracked_token_storage"/>
+      <argument type="service" id="security.token_storage"/>
     </service>
     <service id="security.impersonate_url_generator" class="Symfony\Component\Security\Http\Impersonate\ImpersonateUrlGenerator">
       <argument type="service" id="request_stack"/>
       <argument type="service" id="security.firewall.map"/>
-      <argument type="service" id="security.untracked_token_storage"/>
+      <argument type="service" id="security.token_storage"/>
     </service>
     <service id="security.firewall.map" class="Symfony\Bundle\SecurityBundle\Security\FirewallMap">
       <argument type="service" id=".service_locator.Bz.C4As"/>
@@ -3431,7 +3637,7 @@
       <tag name="kernel.reset" method="reset" on_invalid="ignore"/>
       <argument type="service" id="request_stack" on-invalid="null"/>
       <argument type="service" id="router.default" on-invalid="null"/>
-      <argument type="service" id="security.untracked_token_storage" on-invalid="null"/>
+      <argument type="service" id="security.token_storage" on-invalid="null"/>
     </service>
     <service id="security.route_loader.logout" class="Symfony\Bundle\SecurityBundle\Routing\LogoutRouteLoader">
       <tag name="routing.route_loader"/>
@@ -3458,11 +3664,11 @@
       <argument type="service" id="router.default" on-invalid="null"/>
       <argument type="service" id="router.default" on-invalid="null"/>
       <argument>{^https?://%%s$}i</argument>
-      <argument>null</argument>
+      <argument>{^https://%%s$}i</argument>
     </service>
     <service id="security.validator.user_password" class="Symfony\Component\Security\Core\Validator\Constraints\UserPasswordValidator">
       <tag name="validator.constraint_validator" alias="security.validator.user_password"/>
-      <argument type="service" id="security.untracked_token_storage"/>
+      <argument type="service" id="security.token_storage"/>
       <argument type="service" id="security.password_hasher_factory"/>
     </service>
     <service id="cache.security_expression_language" class="Symfony\Component\Cache\Adapter\AdapterInterface">
@@ -3534,7 +3740,22 @@
         </service>
       </argument>
     </service>
-    <service id="security.access_map" class="Symfony\Component\Security\Http\AccessMap"/>
+    <service id="security.access_map" class="Symfony\Component\Security\Http\AccessMap">
+      <call method="add">
+        <argument type="service" id=".security.request_matcher.S.FPR_b"/>
+        <argument type="collection">
+          <argument>PUBLIC_ACCESS</argument>
+        </argument>
+        <argument>null</argument>
+      </call>
+      <call method="add">
+        <argument type="service" id=".security.request_matcher.0tMb.ud"/>
+        <argument type="collection">
+          <argument>ROLE_USER</argument>
+        </argument>
+        <argument>null</argument>
+      </call>
+    </service>
     <service id="security.context_listener" class="Symfony\Component\Security\Http\Firewall\ContextListener">
       <tag name="monolog.logger" channel="security"/>
       <argument type="service" id="security.untracked_token_storage"/>
@@ -3545,9 +3766,13 @@
       <argument type="service" id="logger" on-invalid="null"/>
       <argument type="service" id="debug.event_dispatcher" on-invalid="null"/>
       <argument type="service" id="security.authentication.trust_resolver"/>
+      <argument type="collection">
+        <argument type="service" id="security.token_storage"/>
+        <argument>enableUsageTracking</argument>
+      </argument>
     </service>
     <service id="security.logout_listener" class="Symfony\Component\Security\Http\Firewall\LogoutListener" abstract="true">
-      <argument type="service" id="security.untracked_token_storage"/>
+      <argument type="service" id="security.token_storage"/>
       <argument type="service" id="security.http_utils"/>
       <argument type="abstract">event dispatcher</argument>
       <argument type="collection"/>
@@ -3561,7 +3786,7 @@
     </service>
     <service id="security.authentication.listener.abstract" abstract="true">
       <tag name="monolog.logger" channel="security"/>
-      <argument type="service" id="security.untracked_token_storage"/>
+      <argument type="service" id="security.token_storage"/>
       <argument type="service" id="security.authentication.manager"/>
       <argument type="service" id="security.authentication.session_strategy"/>
       <argument type="service" id="security.http_utils"/>
@@ -3595,7 +3820,7 @@
     </service>
     <service id="security.exception_listener" class="Symfony\Component\Security\Http\Firewall\ExceptionListener" abstract="true">
       <tag name="monolog.logger" channel="security"/>
-      <argument type="service" id="security.untracked_token_storage"/>
+      <argument type="service" id="security.token_storage"/>
       <argument type="service" id="security.authentication.trust_resolver"/>
       <argument type="service" id="security.http_utils"/>
       <argument type="abstract">Provider-shared Key</argument>
@@ -3607,7 +3832,7 @@
     </service>
     <service id="security.authentication.switchuser_listener" class="Symfony\Component\Security\Http\Firewall\SwitchUserListener" abstract="true">
       <tag name="monolog.logger" channel="security"/>
-      <argument type="service" id="security.untracked_token_storage"/>
+      <argument type="service" id="security.token_storage"/>
       <argument type="abstract">User Provider</argument>
       <argument type="abstract">User Checker</argument>
       <argument type="abstract">Provider Key</argument>
@@ -3622,7 +3847,7 @@
     </service>
     <service id="security.access_listener" class="Symfony\Component\Security\Http\Firewall\AccessListener">
       <tag name="monolog.logger" channel="security"/>
-      <argument type="service" id="security.untracked_token_storage"/>
+      <argument type="service" id="security.token_storage"/>
       <argument type="service" id="debug.security.access.decision_manager"/>
       <argument type="service" id="security.access_map"/>
     </service>
@@ -3634,7 +3859,7 @@
     <service id="security.authenticator.manager" class="Symfony\Component\Security\Http\Authentication\AuthenticatorManager" abstract="true">
       <tag name="monolog.logger" channel="security"/>
       <argument type="abstract">authenticators</argument>
-      <argument type="service" id="security.untracked_token_storage"/>
+      <argument type="service" id="security.token_storage"/>
       <argument type="service" id="debug.event_dispatcher"/>
       <argument type="abstract">provider key</argument>
       <argument type="service" id="logger" on-invalid="null"/>
@@ -3707,7 +3932,7 @@
     <service id="security.authenticator.x509" class="Symfony\Component\Security\Http\Authenticator\X509Authenticator" abstract="true">
       <tag name="monolog.logger" channel="security"/>
       <argument type="abstract">user provider</argument>
-      <argument type="service" id="security.untracked_token_storage"/>
+      <argument type="service" id="security.token_storage"/>
       <argument type="abstract">firewall name</argument>
       <argument type="abstract">user key</argument>
       <argument type="abstract">credentials key</argument>
@@ -3717,7 +3942,7 @@
     <service id="security.authenticator.remote_user" class="Symfony\Component\Security\Http\Authenticator\RemoteUserAuthenticator" abstract="true">
       <tag name="monolog.logger" channel="security"/>
       <argument type="abstract">user provider</argument>
-      <argument type="service" id="security.untracked_token_storage"/>
+      <argument type="service" id="security.token_storage"/>
       <argument type="abstract">firewall name</argument>
       <argument type="abstract">user key</argument>
       <argument type="service" id="logger" on-invalid="null"/>
@@ -3880,7 +4105,9 @@
       <argument type="service" id=".service_locator.Bz.C4As"/>
       <argument type="service" id=".service_locator.GW5y7PS"/>
       <argument type="collection">
-        <argument key="main" type="collection"/>
+        <argument key="main" type="collection">
+          <argument type="service" id="debug.security.authenticator.json_login.main"/>
+        </argument>
       </argument>
       <argument>false</argument>
       <call method="setName">
@@ -3936,7 +4163,9 @@
       <argument>null</argument>
       <argument>null</argument>
       <argument>null</argument>
-      <argument type="collection"/>
+      <argument type="collection">
+        <argument>json_login</argument>
+      </argument>
       <argument>null</argument>
       <argument>null</argument>
     </service>
@@ -3958,15 +4187,38 @@
       <argument type="service" id="logger" on-invalid="null"/>
       <argument type="service" id="debug.security.event_dispatcher.main"/>
       <argument type="service" id="security.authentication.trust_resolver"/>
+      <argument type="collection">
+        <argument type="service" id="security.token_storage"/>
+        <argument>enableUsageTracking</argument>
+      </argument>
     </service>
     <service id="security.listener.session.main" class="Symfony\Component\Security\Http\EventListener\SessionStrategyListener">
       <tag name="kernel.event_subscriber" dispatcher="debug.security.event_dispatcher.main"/>
       <argument type="service" id="security.authentication.session_strategy"/>
     </service>
+    <service id="security.authenticator.json_login.main" class="Symfony\Component\Security\Http\Authenticator\JsonLoginAuthenticator">
+      <argument type="service" id="security.http_utils"/>
+      <argument type="service" id="security.user.provider.concrete.app_user_provider"/>
+      <argument>null</argument>
+      <argument>null</argument>
+      <argument type="collection">
+        <argument key="check_path">api_login</argument>
+        <argument key="username_path">email</argument>
+        <argument key="password_path">password</argument>
+        <argument key="use_forward">false</argument>
+        <argument key="login_path">/login</argument>
+      </argument>
+      <argument type="service" id="property_accessor" on-invalid="null"/>
+    </service>
+    <service id="debug.security.authenticator.json_login.main" class="Symfony\Component\Security\Http\Authenticator\Debug\TraceableAuthenticator">
+      <argument type="service" id="security.authenticator.json_login.main"/>
+    </service>
     <service id="security.authenticator.manager.main" class="Symfony\Component\Security\Http\Authentication\AuthenticatorManager">
       <tag name="monolog.logger" channel="security"/>
-      <argument type="collection"/>
-      <argument type="service" id="security.untracked_token_storage"/>
+      <argument type="collection">
+        <argument type="service" id="debug.security.authenticator.json_login.main"/>
+      </argument>
+      <argument type="service" id="security.token_storage"/>
       <argument type="service" id="debug.security.event_dispatcher.main"/>
       <argument>main</argument>
       <argument type="service" id="logger" on-invalid="null"/>
@@ -3983,7 +4235,7 @@
       <argument type="service" id="security.user_checker"/>
     </service>
     <service id="security.exception_listener.main" class="Symfony\Component\Security\Http\Firewall\ExceptionListener">
-      <argument type="service" id="security.untracked_token_storage"/>
+      <argument type="service" id="security.token_storage"/>
       <argument type="service" id="security.authentication.trust_resolver"/>
       <argument type="service" id="security.http_utils"/>
       <argument>main</argument>
@@ -3992,6 +4244,12 @@
       <argument>null</argument>
       <argument type="service" id="logger" on-invalid="null"/>
       <argument>false</argument>
+    </service>
+    <service id=".service_locator.lNZOsQx" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="security.authenticator.json_login.main" type="service_closure" id="security.authenticator.json_login.main"/>
+      </argument>
     </service>
     <service id="security.firewall.map.context.main" class="Symfony\Bundle\SecurityBundle\Security\LazyFirewallContext">
       <argument type="iterator">
@@ -4017,6 +4275,22 @@
       <argument type="collection">
         <argument key="dev" type="service_closure" id="security.firewall.map.config.dev"/>
         <argument key="main" type="service_closure" id="security.firewall.map.config.main"/>
+      </argument>
+    </service>
+    <service id=".security.request_matcher..tvo6Vp" class="Symfony\Component\HttpFoundation\RequestMatcher\PathRequestMatcher">
+      <argument>^/api/login</argument>
+    </service>
+    <service id=".security.request_matcher.S.FPR_b" class="Symfony\Component\HttpFoundation\ChainRequestMatcher">
+      <argument type="collection">
+        <argument type="service" id=".security.request_matcher..tvo6Vp"/>
+      </argument>
+    </service>
+    <service id=".security.request_matcher.3qgJVJN" class="Symfony\Component\HttpFoundation\RequestMatcher\PathRequestMatcher">
+      <argument>^/api</argument>
+    </service>
+    <service id=".security.request_matcher.0tMb.ud" class="Symfony\Component\HttpFoundation\ChainRequestMatcher">
+      <argument type="collection">
+        <argument type="service" id=".security.request_matcher.3qgJVJN"/>
       </argument>
     </service>
     <service id="security.command.user_password_hash" class="Symfony\Component\PasswordHasher\Command\UserPasswordHashCommand">
@@ -4083,6 +4357,11 @@
       <argument type="collection">
         <argument>service_container</argument>
         <argument>kernel</argument>
+        <argument>App\Controller\AnalyseController</argument>
+        <argument>App\Controller\BudgetController</argument>
+        <argument>App\Controller\CategorieController</argument>
+        <argument>App\Controller\SecurityController</argument>
+        <argument>App\Controller\TransactionController</argument>
         <argument>App\Entity\AuditTransaction</argument>
         <argument>App\Entity\Budget</argument>
         <argument>App\Entity\Categorie</argument>
@@ -4095,6 +4374,7 @@
         <argument>App\Repository\HistoriqueImportRepository</argument>
         <argument>App\Repository\TransactionRepository</argument>
         <argument>App\Repository\UtilisateurRepository</argument>
+        <argument>App\Service\AuditService</argument>
         <argument>parameter_bag</argument>
         <argument>event_dispatcher</argument>
         <argument>filesystem</argument>
@@ -4307,6 +4587,19 @@
         <argument>.cache_connection.H8vabc8</argument>
         <argument>.cache_connection.8kvDmRs</argument>
         <argument>cache.property_access</argument>
+        <argument>session.factory</argument>
+        <argument>session.storage.factory.native</argument>
+        <argument>session.storage.factory.php_bridge</argument>
+        <argument>session.storage.factory.mock_file</argument>
+        <argument>session.handler.native</argument>
+        <argument>session.handler.native_file</argument>
+        <argument>session.abstract_handler</argument>
+        <argument>session_listener</argument>
+        <argument>session.marshaller</argument>
+        <argument>security.csrf.token_generator</argument>
+        <argument>security.csrf.token_storage</argument>
+        <argument>security.csrf.token_manager</argument>
+        <argument>twig.runtime.security_csrf</argument>
         <argument>validator</argument>
         <argument>validator.builder</argument>
         <argument>validator.mapping.cache_warmer</argument>
@@ -4434,6 +4727,7 @@
         <argument>doctrine.orm.listeners.resolve_target_entity</argument>
         <argument>doctrine.orm.listeners.doctrine_dbal_cache_adapter_schema_listener</argument>
         <argument>doctrine.orm.listeners.doctrine_token_provider_schema_listener</argument>
+        <argument>doctrine.orm.listeners.pdo_session_handler_schema_listener</argument>
         <argument>doctrine.orm.listeners.lock_store_schema_listener</argument>
         <argument>doctrine.orm.naming_strategy.default</argument>
         <argument>doctrine.orm.naming_strategy.underscore</argument>
@@ -4497,6 +4791,7 @@
         <argument>doctrine_migrations.schema_filter_listener</argument>
         <argument>doctrine.migrations.storage.table_storage</argument>
         <argument>security.authorization_checker</argument>
+        <argument>security.token_storage</argument>
         <argument>security.untracked_token_storage</argument>
         <argument>security.helper</argument>
         <argument>security.user_value_resolver</argument>
@@ -4615,14 +4910,21 @@
         <argument>security.user_checker.chain.main</argument>
         <argument>security.context_listener.0</argument>
         <argument>security.listener.session.main</argument>
+        <argument>security.authenticator.json_login.main</argument>
+        <argument>debug.security.authenticator.json_login.main</argument>
         <argument>security.authenticator.manager.main</argument>
         <argument>security.firewall.authenticator.main</argument>
         <argument>debug.security.firewall.authenticator.main</argument>
         <argument>security.listener.user_checker.main</argument>
         <argument>security.exception_listener.main</argument>
+        <argument>.service_locator.lNZOsQx</argument>
         <argument>security.firewall.map.context.main</argument>
         <argument>.service_locator.Bz.C4As</argument>
         <argument>.service_locator.96stvkv</argument>
+        <argument>.security.request_matcher..tvo6Vp</argument>
+        <argument>.security.request_matcher.S.FPR_b</argument>
+        <argument>.security.request_matcher.3qgJVJN</argument>
+        <argument>.security.request_matcher.0tMb.ud</argument>
         <argument>security.command.user_password_hash</argument>
         <argument>security.command.role_hierarchy_dump</argument>
         <argument>maker.file_manager</argument>
@@ -4673,6 +4975,26 @@
         <argument>maker.maker.make_form_login</argument>
         <argument>maker.maker.make_custom_authenticator</argument>
         <argument>maker.maker.make_webhook</argument>
+        <argument>.instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\AnalyseController</argument>
+        <argument>.instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\AnalyseController</argument>
+        <argument>.instanceof.App\Controller\AnalyseController.0.App\Controller\AnalyseController</argument>
+        <argument>.abstract.instanceof.App\Controller\AnalyseController</argument>
+        <argument>.instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\BudgetController</argument>
+        <argument>.instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\BudgetController</argument>
+        <argument>.instanceof.App\Controller\BudgetController.0.App\Controller\BudgetController</argument>
+        <argument>.abstract.instanceof.App\Controller\BudgetController</argument>
+        <argument>.instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\CategorieController</argument>
+        <argument>.instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\CategorieController</argument>
+        <argument>.instanceof.App\Controller\CategorieController.0.App\Controller\CategorieController</argument>
+        <argument>.abstract.instanceof.App\Controller\CategorieController</argument>
+        <argument>.instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\SecurityController</argument>
+        <argument>.instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\SecurityController</argument>
+        <argument>.instanceof.App\Controller\SecurityController.0.App\Controller\SecurityController</argument>
+        <argument>.abstract.instanceof.App\Controller\SecurityController</argument>
+        <argument>.instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\TransactionController</argument>
+        <argument>.instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\TransactionController</argument>
+        <argument>.instanceof.App\Controller\TransactionController.0.App\Controller\TransactionController</argument>
+        <argument>.abstract.instanceof.App\Controller\TransactionController</argument>
         <argument>.instanceof.App\Entity\AuditTransaction.0.App\Entity\AuditTransaction</argument>
         <argument>.abstract.instanceof.App\Entity\AuditTransaction</argument>
         <argument>.instanceof.App\Entity\Budget.0.App\Entity\Budget</argument>
@@ -4759,7 +5081,7 @@
         <argument>.debug.value_resolver.argument_resolver.request_payload</argument>
         <argument>.debug.value_resolver.argument_resolver.query_parameter_value_resolver</argument>
         <argument>.debug.value_resolver.argument_resolver.header_value_resolver</argument>
-        <argument>.service_locator.RQmp2Kc</argument>
+        <argument>.service_locator.n98meg9</argument>
         <argument>.service_locator.4nRzGi3</argument>
         <argument>.service_locator.W55Po6X</argument>
         <argument>.doctrine.orm.default_metadata_driver</argument>
@@ -4770,6 +5092,9 @@
         <argument>.debug.security.voter.security.access.authenticated_voter</argument>
         <argument>.debug.security.voter.security.access.simple_role_voter</argument>
         <argument>.debug.security.voter.security.access.closure_voter</argument>
+        <argument>security.listener.csrf_protection</argument>
+        <argument>controller.is_csrf_token_valid_attribute_listener</argument>
+        <argument>security.logout.listener.csrf_token_clearing</argument>
         <argument>security.ldap_locator</argument>
         <argument>App\Kernel</argument>
         <argument>Symfony\Component\DependencyInjection\Kernel\KernelInterface</argument>
@@ -4837,6 +5162,12 @@
         <argument>cache.default_valkey_provider</argument>
         <argument>cache.default_memcached_provider</argument>
         <argument>cache.default_doctrine_dbal_provider</argument>
+        <argument>SessionHandlerInterface</argument>
+        <argument>session.storage.factory</argument>
+        <argument>session.handler</argument>
+        <argument>Symfony\Component\Security\Csrf\TokenGenerator\TokenGeneratorInterface</argument>
+        <argument>Symfony\Component\Security\Csrf\TokenStorage\TokenStorageInterface</argument>
+        <argument>Symfony\Component\Security\Csrf\CsrfTokenManagerInterface</argument>
         <argument>Symfony\Component\Validator\Validator\ValidatorInterface</argument>
         <argument>validator.mapping.class_metadata_factory</argument>
         <argument>Doctrine\DBAL\Connection</argument>
@@ -4877,7 +5208,6 @@
         <argument>security.firewall.context_locator</argument>
         <argument>security.firewall_config_locator</argument>
         <argument>Symfony\Component\Security\Core\User\UserCheckerInterface</argument>
-        <argument>security.token_storage</argument>
         <argument>container.env_var_processors_locator</argument>
         <argument>argument_resolver.controller_locator</argument>
         <argument>doctrine.id_generator_locator</argument>
@@ -5075,6 +5405,19 @@
         <argument key="property_info.phpstan_extractor">Symfony\Component\PropertyInfo\Extractor\PhpStanExtractor</argument>
         <argument key="property_info.php_doc_extractor">Symfony\Component\PropertyInfo\Extractor\PhpDocExtractor</argument>
         <argument key="cache.property_access">Symfony\Component\Cache\Adapter\ArrayAdapter</argument>
+        <argument key="session.factory">Symfony\Component\HttpFoundation\Session\SessionFactory</argument>
+        <argument key="session.storage.factory.native">Symfony\Component\HttpFoundation\Session\Storage\NativeSessionStorageFactory</argument>
+        <argument key="session.storage.factory.php_bridge">Symfony\Component\HttpFoundation\Session\Storage\PhpBridgeSessionStorageFactory</argument>
+        <argument key="session.storage.factory.mock_file">Symfony\Component\HttpFoundation\Session\Storage\MockFileSessionStorageFactory</argument>
+        <argument key="session.handler.native">Symfony\Component\HttpFoundation\Session\Storage\Handler\StrictSessionHandler</argument>
+        <argument key="session.handler.native_file">Symfony\Component\HttpFoundation\Session\Storage\Handler\StrictSessionHandler</argument>
+        <argument key="session.abstract_handler">Symfony\Component\HttpFoundation\Session\Storage\Handler\AbstractSessionHandler</argument>
+        <argument key="session_listener">Symfony\Component\HttpKernel\EventListener\SessionListener</argument>
+        <argument key="session.marshaller">Symfony\Component\HttpFoundation\Session\Storage\Handler\IdentityMarshaller</argument>
+        <argument key="security.csrf.token_generator">Symfony\Component\Security\Csrf\TokenGenerator\UriSafeTokenGenerator</argument>
+        <argument key="security.csrf.token_storage">Symfony\Component\Security\Csrf\TokenStorage\SessionTokenStorage</argument>
+        <argument key="security.csrf.token_manager">Symfony\Component\Security\Csrf\CsrfTokenManager</argument>
+        <argument key="twig.runtime.security_csrf">Symfony\Bridge\Twig\Extension\CsrfRuntime</argument>
         <argument key="validator">Symfony\Component\Validator\Validator\ValidatorInterface</argument>
         <argument key="validator.builder">Symfony\Component\Validator\ValidatorBuilder</argument>
         <argument key="validator.mapping.cache_warmer">Symfony\Bundle\FrameworkBundle\CacheWarmer\ValidatorCacheWarmer</argument>
@@ -5129,6 +5472,7 @@
         <argument key="doctrine.orm.listeners.resolve_target_entity">Doctrine\ORM\Tools\ResolveTargetEntityListener</argument>
         <argument key="doctrine.orm.listeners.doctrine_dbal_cache_adapter_schema_listener">Symfony\Bridge\Doctrine\SchemaListener\DoctrineDbalCacheAdapterSchemaListener</argument>
         <argument key="doctrine.orm.listeners.doctrine_token_provider_schema_listener">Symfony\Bridge\Doctrine\SchemaListener\RememberMeTokenProviderDoctrineSchemaListener</argument>
+        <argument key="doctrine.orm.listeners.pdo_session_handler_schema_listener">Symfony\Bridge\Doctrine\SchemaListener\PdoSessionHandlerSchemaListener</argument>
         <argument key="doctrine.orm.listeners.lock_store_schema_listener">Symfony\Bridge\Doctrine\SchemaListener\LockStoreSchemaListener</argument>
         <argument key="doctrine.orm.naming_strategy.default">Doctrine\ORM\Mapping\DefaultNamingStrategy</argument>
         <argument key="doctrine.orm.naming_strategy.underscore">Doctrine\ORM\Mapping\UnderscoreNamingStrategy</argument>
@@ -5189,6 +5533,7 @@
         <argument key="doctrine_migrations.schema_filter_listener">Doctrine\Bundle\MigrationsBundle\EventListener\SchemaFilterListener</argument>
         <argument key="doctrine.migrations.storage.table_storage">Doctrine\Migrations\Metadata\Storage\TableMetadataStorageConfiguration</argument>
         <argument key="security.authorization_checker">Symfony\Component\Security\Core\Authorization\AuthorizationChecker</argument>
+        <argument key="security.token_storage">Symfony\Component\Security\Core\Authentication\Token\Storage\UsageTrackingTokenStorage</argument>
         <argument key="security.untracked_token_storage">Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorage</argument>
         <argument key="security.helper">Symfony\Bundle\SecurityBundle\Security</argument>
         <argument key="security.user_value_resolver">Symfony\Component\Security\Http\Controller\UserValueResolver</argument>
@@ -5294,6 +5639,7 @@
         <argument key="security.command.debug_firewall">Symfony\Bundle\SecurityBundle\Command\DebugFirewallCommand</argument>
         <argument key="security.event_dispatcher.main">Symfony\Component\EventDispatcher\EventDispatcher</argument>
         <argument key="security.user_checker.chain.main">Symfony\Component\Security\Core\User\ChainUserChecker</argument>
+        <argument key="debug.security.authenticator.json_login.main">Symfony\Component\Security\Http\Authenticator\Debug\TraceableAuthenticator</argument>
         <argument key="debug.security.firewall.authenticator.main">Symfony\Component\Security\Http\Authenticator\Debug\TraceableAuthenticatorManagerListener</argument>
         <argument key="security.command.user_password_hash">Symfony\Component\PasswordHasher\Command\UserPasswordHashCommand</argument>
         <argument key="security.command.role_hierarchy_dump">Symfony\Bundle\SecurityBundle\Command\SecurityRoleHierarchyDumpCommand</argument>
@@ -5374,6 +5720,9 @@
         <argument key="maker.auto_command.make_security_form_login">Symfony\Bundle\MakerBundle\Command\MakerCommand</argument>
         <argument key="maker.auto_command.make_security_custom">Symfony\Bundle\MakerBundle\Command\MakerCommand</argument>
         <argument key="maker.auto_command.make_webhook">Symfony\Bundle\MakerBundle\Command\MakerCommand</argument>
+        <argument key="security.listener.csrf_protection">Symfony\Component\Security\Http\EventListener\CsrfProtectionListener</argument>
+        <argument key="controller.is_csrf_token_valid_attribute_listener">Symfony\Component\Security\Http\EventListener\IsCsrfTokenValidAttributeListener</argument>
+        <argument key="security.logout.listener.csrf_token_clearing">Symfony\Component\Security\Http\EventListener\CsrfTokenClearingLogoutListener</argument>
         <argument key="security.ldap_locator">Symfony\Component\DependencyInjection\ServiceLocator</argument>
       </argument>
       <argument type="collection">
@@ -5383,6 +5732,21 @@
         <argument key="Kernel" type="collection">
           <argument>kernel</argument>
           <argument>App\Kernel</argument>
+        </argument>
+        <argument key="AnalyseController" type="collection">
+          <argument>App\Controller\AnalyseController</argument>
+        </argument>
+        <argument key="BudgetController" type="collection">
+          <argument>App\Controller\BudgetController</argument>
+        </argument>
+        <argument key="CategorieController" type="collection">
+          <argument>App\Controller\CategorieController</argument>
+        </argument>
+        <argument key="SecurityController" type="collection">
+          <argument>App\Controller\SecurityController</argument>
+        </argument>
+        <argument key="TransactionController" type="collection">
+          <argument>App\Controller\TransactionController</argument>
         </argument>
         <argument key="AuditTransaction" type="collection">
           <argument>App\Entity\AuditTransaction</argument>
@@ -5419,6 +5783,9 @@
         </argument>
         <argument key="UtilisateurRepository" type="collection">
           <argument>App\Repository\UtilisateurRepository</argument>
+        </argument>
+        <argument key="AuditService" type="collection">
+          <argument>App\Service\AuditService</argument>
         </argument>
         <argument key="ContainerBag" type="collection">
           <argument>parameter_bag</argument>
@@ -5997,6 +6364,43 @@
         <argument key="PhpDocExtractor" type="collection">
           <argument>property_info.php_doc_extractor</argument>
         </argument>
+        <argument key="SessionFactory" type="collection">
+          <argument>session.factory</argument>
+        </argument>
+        <argument key="NativeSessionStorageFactory" type="collection">
+          <argument>session.storage.factory.native</argument>
+        </argument>
+        <argument key="PhpBridgeSessionStorageFactory" type="collection">
+          <argument>session.storage.factory.php_bridge</argument>
+        </argument>
+        <argument key="MockFileSessionStorageFactory" type="collection">
+          <argument>session.storage.factory.mock_file</argument>
+        </argument>
+        <argument key="StrictSessionHandler" type="collection">
+          <argument>session.handler.native</argument>
+          <argument>session.handler.native_file</argument>
+        </argument>
+        <argument key="AbstractSessionHandler" type="collection">
+          <argument>session.abstract_handler</argument>
+        </argument>
+        <argument key="SessionListener" type="collection">
+          <argument>session_listener</argument>
+        </argument>
+        <argument key="IdentityMarshaller" type="collection">
+          <argument>session.marshaller</argument>
+        </argument>
+        <argument key="UriSafeTokenGenerator" type="collection">
+          <argument>security.csrf.token_generator</argument>
+        </argument>
+        <argument key="SessionTokenStorage" type="collection">
+          <argument>security.csrf.token_storage</argument>
+        </argument>
+        <argument key="CsrfTokenManager" type="collection">
+          <argument>security.csrf.token_manager</argument>
+        </argument>
+        <argument key="CsrfRuntime" type="collection">
+          <argument>twig.runtime.security_csrf</argument>
+        </argument>
         <argument key="ValidatorInterface" type="collection">
           <argument>validator</argument>
           <argument>Symfony\Component\Validator\Validator\ValidatorInterface</argument>
@@ -6336,6 +6740,9 @@
         <argument key="RememberMeTokenProviderDoctrineSchemaListener" type="collection">
           <argument>doctrine.orm.listeners.doctrine_token_provider_schema_listener</argument>
         </argument>
+        <argument key="PdoSessionHandlerSchemaListener" type="collection">
+          <argument>doctrine.orm.listeners.pdo_session_handler_schema_listener</argument>
+        </argument>
         <argument key="LockStoreSchemaListener" type="collection">
           <argument>doctrine.orm.listeners.lock_store_schema_listener</argument>
         </argument>
@@ -6499,6 +6906,9 @@
         </argument>
         <argument key="AuthorizationChecker" type="collection">
           <argument>security.authorization_checker</argument>
+        </argument>
+        <argument key="UsageTrackingTokenStorage" type="collection">
+          <argument>security.token_storage</argument>
         </argument>
         <argument key="TokenStorage" type="collection">
           <argument>security.untracked_token_storage</argument>
@@ -6802,6 +7212,9 @@
         <argument key="ChainUserChecker" type="collection">
           <argument>security.user_checker.chain.main</argument>
         </argument>
+        <argument key="TraceableAuthenticator" type="collection">
+          <argument>debug.security.authenticator.json_login.main</argument>
+        </argument>
         <argument key="TraceableAuthenticatorManagerListener" type="collection">
           <argument>debug.security.firewall.authenticator.main</argument>
         </argument>
@@ -6983,6 +7396,15 @@
         <argument key="MakeWebhook" type="collection">
           <argument>maker.maker.make_webhook</argument>
         </argument>
+        <argument key="CsrfProtectionListener" type="collection">
+          <argument>security.listener.csrf_protection</argument>
+        </argument>
+        <argument key="IsCsrfTokenValidAttributeListener" type="collection">
+          <argument>controller.is_csrf_token_valid_attribute_listener</argument>
+        </argument>
+        <argument key="CsrfTokenClearingLogoutListener" type="collection">
+          <argument>security.logout.listener.csrf_token_clearing</argument>
+        </argument>
         <argument key="KernelInterface" type="collection">
           <argument>Symfony\Component\DependencyInjection\Kernel\KernelInterface</argument>
           <argument>Symfony\Component\HttpKernel\KernelInterface</argument>
@@ -7093,6 +7515,16 @@
         <argument key="PropertyWriteInfoExtractorInterface" type="collection">
           <argument>Symfony\Component\PropertyInfo\PropertyWriteInfoExtractorInterface</argument>
         </argument>
+        <argument key="TokenGeneratorInterface" type="collection">
+          <argument>Symfony\Component\Security\Csrf\TokenGenerator\TokenGeneratorInterface</argument>
+        </argument>
+        <argument key="TokenStorageInterface" type="collection">
+          <argument>Symfony\Component\Security\Csrf\TokenStorage\TokenStorageInterface</argument>
+          <argument>Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface</argument>
+        </argument>
+        <argument key="CsrfTokenManagerInterface" type="collection">
+          <argument>Symfony\Component\Security\Csrf\CsrfTokenManagerInterface</argument>
+        </argument>
         <argument key="ManagerRegistry" type="collection">
           <argument>Doctrine\Persistence\ManagerRegistry</argument>
         </argument>
@@ -7110,9 +7542,6 @@
         </argument>
         <argument key="UserAuthorizationCheckerInterface" type="collection">
           <argument>Symfony\Component\Security\Core\Authorization\UserAuthorizationCheckerInterface</argument>
-        </argument>
-        <argument key="TokenStorageInterface" type="collection">
-          <argument>Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface</argument>
         </argument>
         <argument key="SessionAuthenticationStrategyInterface" type="collection">
           <argument>Symfony\Component\Security\Http\Session\SessionAuthenticationStrategyInterface</argument>
@@ -7316,6 +7745,26 @@
       <argument type="service" id="maker.file_manager"/>
       <argument type="service" id="maker.generator"/>
     </service>
+    <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\AnalyseController" class="App\Controller\AnalyseController" autowire="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\AnalyseController" class="App\Controller\AnalyseController" autowire="true" abstract="true"/>
+    <service id=".instanceof.App\Controller\AnalyseController.0.App\Controller\AnalyseController" class="App\Controller\AnalyseController" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Controller\AnalyseController" class="App\Controller\AnalyseController" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\BudgetController" class="App\Controller\BudgetController" autowire="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\BudgetController" class="App\Controller\BudgetController" autowire="true" abstract="true"/>
+    <service id=".instanceof.App\Controller\BudgetController.0.App\Controller\BudgetController" class="App\Controller\BudgetController" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Controller\BudgetController" class="App\Controller\BudgetController" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\CategorieController" class="App\Controller\CategorieController" autowire="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\CategorieController" class="App\Controller\CategorieController" autowire="true" abstract="true"/>
+    <service id=".instanceof.App\Controller\CategorieController.0.App\Controller\CategorieController" class="App\Controller\CategorieController" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Controller\CategorieController" class="App\Controller\CategorieController" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\SecurityController" class="App\Controller\SecurityController" autowire="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\SecurityController" class="App\Controller\SecurityController" autowire="true" abstract="true"/>
+    <service id=".instanceof.App\Controller\SecurityController.0.App\Controller\SecurityController" class="App\Controller\SecurityController" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Controller\SecurityController" class="App\Controller\SecurityController" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\TransactionController" class="App\Controller\TransactionController" autowire="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\TransactionController" class="App\Controller\TransactionController" autowire="true" abstract="true"/>
+    <service id=".instanceof.App\Controller\TransactionController.0.App\Controller\TransactionController" class="App\Controller\TransactionController" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Controller\TransactionController" class="App\Controller\TransactionController" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.App\Entity\AuditTransaction.0.App\Entity\AuditTransaction" class="App\Entity\AuditTransaction" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Entity\AuditTransaction" class="App\Entity\AuditTransaction" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.App\Entity\Budget.0.App\Entity\Budget" class="App\Entity\Budget" autowire="true" abstract="true"/>
@@ -7428,6 +7877,22 @@
         <argument type="collection">
           <argument type="service_closure" id="security.listener.password_migrating"/>
           <argument>onLoginSuccess</argument>
+        </argument>
+        <argument>0</argument>
+      </call>
+      <call method="addListener">
+        <argument>Symfony\Component\Security\Http\Event\CheckPassportEvent</argument>
+        <argument type="collection">
+          <argument type="service_closure" id="security.listener.csrf_protection"/>
+          <argument>checkPassport</argument>
+        </argument>
+        <argument>512</argument>
+      </call>
+      <call method="addListener">
+        <argument>Symfony\Component\Security\Http\Event\LogoutEvent</argument>
+        <argument type="collection">
+          <argument type="service_closure" id="security.logout.listener.csrf_token_clearing"/>
+          <argument>onLogout</argument>
         </argument>
         <argument>0</argument>
       </call>
@@ -7973,11 +8438,12 @@
       <argument type="service" id="argument_resolver.header_value_resolver"/>
       <argument type="service" id="debug.stopwatch"/>
     </service>
-    <service id=".service_locator.RQmp2Kc" class="Symfony\Component\DependencyInjection\ServiceLocator">
+    <service id=".service_locator.n98meg9" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
         <argument key="doctrine.orm.listeners.doctrine_dbal_cache_adapter_schema_listener" type="service_closure" id="doctrine.orm.listeners.doctrine_dbal_cache_adapter_schema_listener"/>
         <argument key="doctrine.orm.listeners.doctrine_token_provider_schema_listener" type="service_closure" id="doctrine.orm.listeners.doctrine_token_provider_schema_listener"/>
+        <argument key="doctrine.orm.listeners.pdo_session_handler_schema_listener" type="service_closure" id="doctrine.orm.listeners.pdo_session_handler_schema_listener"/>
         <argument key="doctrine.orm.listeners.lock_store_schema_listener" type="service_closure" id="doctrine.orm.listeners.lock_store_schema_listener"/>
         <argument key="doctrine.orm.default_listeners.attach_entity_listeners" type="service_closure" id="doctrine.orm.default_listeners.attach_entity_listeners"/>
       </argument>
@@ -8043,6 +8509,19 @@
       <argument type="service" id="security.access.closure_voter"/>
       <argument type="service" id="debug.event_dispatcher"/>
     </service>
+    <service id="security.listener.csrf_protection" class="Symfony\Component\Security\Http\EventListener\CsrfProtectionListener">
+      <tag name="kernel.event_subscriber"/>
+      <argument type="service" id="security.csrf.token_manager"/>
+    </service>
+    <service id="controller.is_csrf_token_valid_attribute_listener" class="Symfony\Component\Security\Http\EventListener\IsCsrfTokenValidAttributeListener">
+      <tag name="kernel.event_subscriber"/>
+      <argument type="service" id="security.csrf.token_manager"/>
+      <argument>null</argument>
+    </service>
+    <service id="security.logout.listener.csrf_token_clearing" class="Symfony\Component\Security\Http\EventListener\CsrfTokenClearingLogoutListener">
+      <tag name="kernel.event_subscriber"/>
+      <argument type="service" id="security.csrf.token_storage"/>
+    </service>
     <service id="security.ldap_locator" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <argument type="collection"/>
     </service>
@@ -8062,9 +8541,40 @@
         <argument key="http_kernel" type="service_closure" id="http_kernel" on-invalid="ignore"/>
         <argument key="serializer" type="service_closure" id="serializer" on-invalid="ignore"/>
         <argument key="security.authorization_checker" type="service_closure" id="security.authorization_checker" on-invalid="ignore"/>
-        <argument key="security.token_storage" type="service_closure" id="security.untracked_token_storage" on-invalid="ignore"/>
+        <argument key="security.token_storage" type="service_closure" id="security.token_storage" on-invalid="ignore"/>
+        <argument key="security.csrf.token_manager" type="service_closure" id="security.csrf.token_manager" on-invalid="ignore"/>
         <argument key="parameter_bag" type="service_closure" id="parameter_bag" on-invalid="ignore"/>
       </argument>
+    </service>
+    <service id=".service_locator.TJNRSaV.App\Controller\AnalyseController" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\AnalyseController"/>
+      <argument>App\Controller\AnalyseController</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.TJNRSaV" method="withContext"/>
+    </service>
+    <service id=".service_locator.TJNRSaV.App\Controller\BudgetController" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\BudgetController"/>
+      <argument>App\Controller\BudgetController</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.TJNRSaV" method="withContext"/>
+    </service>
+    <service id=".service_locator.TJNRSaV.App\Controller\CategorieController" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\CategorieController"/>
+      <argument>App\Controller\CategorieController</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.TJNRSaV" method="withContext"/>
+    </service>
+    <service id=".service_locator.TJNRSaV.App\Controller\SecurityController" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\SecurityController"/>
+      <argument>App\Controller\SecurityController</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.TJNRSaV" method="withContext"/>
+    </service>
+    <service id=".service_locator.TJNRSaV.App\Controller\TransactionController" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\TransactionController"/>
+      <argument>App\Controller\TransactionController</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.TJNRSaV" method="withContext"/>
     </service>
     <service id=".service_locator.TJNRSaV.controller.helper" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator_context" id="controller.helper"/>
@@ -8167,10 +8677,24 @@
         <argument key="ReflectionType" type="service_closure" id="type_info.resolver.reflection_type"/>
       </argument>
     </service>
+    <service id=".service_locator.MQ2K9ka" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="session_factory" type="service_closure" id="session.factory" on-invalid="ignore"/>
+        <argument key="logger" type="service_closure" id="logger" on-invalid="ignore"/>
+        <argument key="request_stack" type="service_closure" id="request_stack" on-invalid="ignore"/>
+      </argument>
+    </service>
+    <service id=".service_locator.1mjVCan" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="request_stack" type="service_closure" id="request_stack"/>
+      </argument>
+    </service>
     <service id=".service_locator.5ltxHEW" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
-        <argument key="security.token_storage" type="service_closure" id="security.untracked_token_storage"/>
+        <argument key="security.token_storage" type="service_closure" id="security.token_storage"/>
         <argument key="security.authorization_checker" type="service_closure" id="security.authorization_checker"/>
         <argument key="security.user_authorization_checker" type="service_closure" id="security.authorization_checker"/>
         <argument key="security.authenticator.managers_locator" type="service_closure" id="security.authenticator.managers_locator" on-invalid="ignore"/>
@@ -8178,6 +8702,7 @@
         <argument key="security.firewall.map" type="service_closure" id="security.firewall.map"/>
         <argument key="security.user_checker_locator" type="service_closure" id="security.user_checker_locator"/>
         <argument key="security.firewall.event_dispatcher_locator" type="service_closure" id="security.firewall.event_dispatcher_locator"/>
+        <argument key="security.csrf.token_manager" type="service_closure" id="security.csrf.token_manager" on-invalid="ignore"/>
         <argument key="security.firewall_config_locator" type="service_closure" id=".service_locator.96stvkv" on-invalid="ignore"/>
       </argument>
     </service>
@@ -8194,6 +8719,11 @@
       <call method="allowControllers">
         <argument type="collection">
           <argument>App\Kernel</argument>
+          <argument>App\Controller\AnalyseController</argument>
+          <argument>App\Controller\BudgetController</argument>
+          <argument>App\Controller\CategorieController</argument>
+          <argument>App\Controller\SecurityController</argument>
+          <argument>App\Controller\TransactionController</argument>
           <argument>Doctrine\Bundle\DoctrineBundle\Controller\ProfilerController</argument>
         </argument>
       </call>
@@ -9038,6 +9568,12 @@
     <service id="cache.default_valkey_provider" alias=".cache_connection.H8vabc8"/>
     <service id="cache.default_memcached_provider" alias=".cache_connection.8kvDmRs"/>
     <service id="cache.default_doctrine_dbal_provider" alias="doctrine.dbal.default_connection"/>
+    <service id="SessionHandlerInterface" alias="session.handler.native"/>
+    <service id="session.storage.factory" alias="session.storage.factory.native"/>
+    <service id="session.handler" alias="session.handler.native"/>
+    <service id="Symfony\Component\Security\Csrf\TokenGenerator\TokenGeneratorInterface" alias="security.csrf.token_generator"/>
+    <service id="Symfony\Component\Security\Csrf\TokenStorage\TokenStorageInterface" alias="security.csrf.token_storage"/>
+    <service id="Symfony\Component\Security\Csrf\CsrfTokenManagerInterface" alias="security.csrf.token_manager"/>
     <service id="Symfony\Component\Validator\Validator\ValidatorInterface" alias="validator"/>
     <service id="validator.mapping.class_metadata_factory" alias="validator"/>
     <service id="Doctrine\DBAL\Connection" alias="doctrine.dbal.default_connection"/>
@@ -9057,7 +9593,7 @@
     <service id="doctrine.migrations.metadata_storage" alias="doctrine.migrations.storage.table_storage"/>
     <service id="Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface" alias="security.authorization_checker"/>
     <service id="Symfony\Component\Security\Core\Authorization\UserAuthorizationCheckerInterface" alias="security.authorization_checker"/>
-    <service id="Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface" alias="security.untracked_token_storage"/>
+    <service id="Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface" alias="security.token_storage"/>
     <service id="Symfony\Bundle\SecurityBundle\Security" alias="security.helper"/>
     <service id="Symfony\Component\Security\Http\Session\SessionAuthenticationStrategyInterface" alias="security.authentication.session_strategy"/>
     <service id="Symfony\Component\Security\Http\Authentication\AuthenticationUtils" alias="security.authentication_utils"/>
@@ -9078,7 +9614,6 @@
     <service id="security.firewall.context_locator" alias=".service_locator.Bz.C4As"/>
     <service id="security.firewall_config_locator" alias=".service_locator.96stvkv"/>
     <service id="Symfony\Component\Security\Core\User\UserCheckerInterface" alias="security.user_checker"/>
-    <service id="security.token_storage" alias="security.untracked_token_storage" public="true"/>
     <service id="container.env_var_processors_locator" alias=".service_locator.ryAvHi4" public="true"/>
     <service id="argument_resolver.controller_locator" alias=".service_locator.8JS6QTA"/>
     <service id="doctrine.id_generator_locator" alias=".service_locator.W55Po6X"/>
@@ -9092,6 +9627,6 @@
     <service id="security.event_dispatcher.main" alias="debug.security.event_dispatcher.main"/>
     <service id="doctrine.orm.default_metadata_driver" alias=".doctrine.orm.default_metadata_driver"/>
     <service id=".service_locator.c0wzfI4" alias=".service_locator.1vYpZ1B"/>
-    <service id=".service_locator.V9qDtRR" alias=".service_locator.TJNRSaV"/>
+    <service id=".service_locator.y3U337F" alias=".service_locator.TJNRSaV"/>
   </services>
 </container>

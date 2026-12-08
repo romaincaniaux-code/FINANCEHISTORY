@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Categorie;
 use App\Entity\Transaction;
+use App\Security\Voter\TransactionVoter;
 use App\Service\AuditService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -132,9 +133,11 @@ class TransactionController extends AbstractController
             return new JsonResponse(['erreur' => 'Non authentifié'], 401);
         }
         $t = $this->em->getRepository(Transaction::class)->find($id);
-        if ($t === null || $t->getUtilisateur()->getId() !== $this->getUser()->getId()) {
+        if ($t === null) {
             return new JsonResponse(['erreur' => 'Transaction introuvable'], 404);
         }
+        $this->denyAccessUnlessGranted(TransactionVoter::EDIT, $t);
+
         $data = json_decode($request->getContent(), true);
         if (!is_array($data)) {
             return new JsonResponse(['erreur' => 'JSON invalide'], 400);
@@ -166,9 +169,10 @@ class TransactionController extends AbstractController
             return new JsonResponse(['erreur' => 'Non authentifié'], 401);
         }
         $t = $this->em->getRepository(Transaction::class)->find($id);
-        if ($t === null || $t->getUtilisateur()->getId() !== $this->getUser()->getId()) {
+        if ($t === null) {
             return new JsonResponse(['erreur' => 'Transaction introuvable'], 404);
         }
+        $this->denyAccessUnlessGranted(TransactionVoter::DELETE, $t);
 
         $avant = $this->versTableau($t);
         $this->em->remove($t);

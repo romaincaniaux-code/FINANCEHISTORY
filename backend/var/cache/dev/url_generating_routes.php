@@ -5,6 +5,7 @@
 return [
     '_preview_error' => [['code', '_format'], ['_controller' => 'error_controller::preview', '_format' => 'html'], ['code' => '\\d+'], [['variable', '.', '[^/]++', '_format', true], ['variable', '/', '\\d+', 'code', true], ['text', '/_error']], [], [], []],
     'api_analyses_monthly' => [[], ['_controller' => 'App\\Controller\\AnalyseController::mensuelle'], [], [['text', '/api/analyses/monthly']], [], [], []],
+    'api_register' => [[], ['_controller' => 'App\\Controller\\AuthController::register'], [], [['text', '/api/register']], [], [], []],
     'api_budgets_liste' => [[], ['_controller' => 'App\\Controller\\BudgetController::liste'], [], [['text', '/api/budgets']], [], [], []],
     'api_budgets_creer' => [[], ['_controller' => 'App\\Controller\\BudgetController::creer'], [], [['text', '/api/budgets']], [], [], []],
     'api_categories_liste' => [[], ['_controller' => 'App\\Controller\\CategorieController::liste'], [], [['text', '/api/categories']], [], [], []],
@@ -15,6 +16,8 @@ return [
     'api_transactions_modifier' => [['id'], ['_controller' => 'App\\Controller\\TransactionController::modifier'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/api/transactions']], [], [], []],
     'api_transactions_supprimer' => [['id'], ['_controller' => 'App\\Controller\\TransactionController::supprimer'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/api/transactions']], [], [], []],
     'App\\Controller\\AnalyseController::mensuelle' => [[], ['_controller' => 'App\\Controller\\AnalyseController::mensuelle'], [], [['text', '/api/analyses/monthly']], [], [], []],
+    'App\\Controller\\AuthController::register' => [[], ['_controller' => 'App\\Controller\\AuthController::register'], [], [['text', '/api/register']], [], [], []],
+    'App\\Controller\\AuthController::login' => [[], ['_controller' => 'App\\Controller\\SecurityController::login'], [], [['text', '/api/login']], [], [], []],
     'App\\Controller\\BudgetController::liste' => [[], ['_controller' => 'App\\Controller\\BudgetController::liste'], [], [['text', '/api/budgets']], [], [], []],
     'App\\Controller\\BudgetController::creer' => [[], ['_controller' => 'App\\Controller\\BudgetController::creer'], [], [['text', '/api/budgets']], [], [], []],
     'App\\Controller\\CategorieController::liste' => [[], ['_controller' => 'App\\Controller\\CategorieController::liste'], [], [['text', '/api/categories']], [], [], []],

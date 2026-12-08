@@ -9,4 +9,5 @@ return [
     'DoctrineMigrationsBundle' => new \Doctrine\Bundle\MigrationsBundle\DoctrineMigrationsBundle(),
     'SecurityBundle' => new \Symfony\Bundle\SecurityBundle\SecurityBundle(),
     'MakerBundle' => new \Symfony\Bundle\MakerBundle\MakerBundle(),
+    'LexikJWTAuthenticationBundle' => new \Lexik\Bundle\JWTAuthenticationBundle\LexikJWTAuthenticationBundle(),
 ];

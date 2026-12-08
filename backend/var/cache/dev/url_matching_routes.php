@@ -9,6 +9,7 @@ return [
     false, // $matchHost
     [ // $staticRoutes
         '/api/analyses/monthly' => [[['_route' => 'api_analyses_monthly', '_controller' => 'App\\Controller\\AnalyseController::mensuelle'], null, ['GET' => 0], null, false, false, null]],
+        '/api/register' => [[['_route' => 'api_register', '_controller' => 'App\\Controller\\AuthController::register'], null, ['POST' => 0], null, false, false, null]],
         '/api/budgets' => [
             [['_route' => 'api_budgets_liste', '_controller' => 'App\\Controller\\BudgetController::liste'], null, ['GET' => 0], null, false, false, null],
             [['_route' => 'api_budgets_creer', '_controller' => 'App\\Controller\\BudgetController::creer'], null, ['POST' => 0], null, false, false, null],
